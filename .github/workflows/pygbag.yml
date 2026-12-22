@@ -1,0 +1,30 @@
+name: Build Pygame Web
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar Pygbag
+        run: pip install pygbag
+
+      - name: Compilar juego
+        run: pygbag --build .
+
+      - name: Guardar versión web
+        uses: actions/upload-artifact@v4
+        with:
+          name: bouquet-web
+          path: build/web/
